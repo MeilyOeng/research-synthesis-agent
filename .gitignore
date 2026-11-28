@@ -222,4 +222,4 @@ __marimo__/
 
 # data folder with text and embedding
 data/
-app/orchestrator/
+app/orchestrator/.DS_Store
