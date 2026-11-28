@@ -208,3 +208,11 @@ class ReviewResponse(BaseModel):
             critic_feedback=ctx.critic_feedback if include_traces else None,
             metrics=metrics,
         )
+
+class Subtask(BaseModel):
+    text: str
+    keywords: list[str]
+
+
+class ResearchPlan(BaseModel):
+    subtasks: list[Subtask]
