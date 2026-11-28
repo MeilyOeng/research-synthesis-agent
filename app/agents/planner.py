@@ -1,7 +1,7 @@
 from app.core.schemas import ResearchPlan, Subtask
 from dotenv import load_dotenv
 import os
-from app.llm.provider import generate
+from app.llm.provider import complete
 import json
 from app.core.config import settings
 
@@ -30,7 +30,7 @@ Rules:
 - Output must be valid JSON. Do not include any text before or after the JSON object.
 """
 
-PROVIDER = settings.llm_provider
+# PROVIDER = settings.llm_provider
 MOCK_PLANNER_RESPONSE = """
 {
   "subtasks": [
@@ -54,21 +54,26 @@ MOCK_PLANNER_RESPONSE = """
 }
 """
 
-async def create_plan(query: str, doc_titles: list[str] = []) -> ResearchPlan:
-
-    if doc_titles is None:
-        doc_titles = []
+async def create_plan(
+    query: str,
+    doc_titles: list[str] | None = None
+) -> ResearchPlan:
 
     prompt = f"Query: {query}"
+
     if doc_titles:
-        prompt += f"\nUploaded documents available: {', '.join(doc_titles)}"
+        prompt += (
+            f"\nUploaded documents available: "
+            f"{', '.join(doc_titles)}"
+        )
 
-    raw = await generate(
-        prompt=prompt, 
+    raw = await complete(
+        prompt=prompt,
         system=PLANNER_SYSTEM_PROMPT,
-        mock_response=MOCK_PLANNER_RESPONSE)
-    
-    data = json.loads(raw)
-    research_plan = ResearchPlan(**data)
+        mock_response=MOCK_PLANNER_RESPONSE,
+        json_mode=True
+    )
 
-    return research_plan
+    data = json.loads(raw)
+
+    return ResearchPlan(**data)

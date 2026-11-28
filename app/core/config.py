@@ -1,10 +1,13 @@
+from typing import Literal
+
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     gemini_api_key: str
     tavily_api_key: str
-
-    model_name: str = "claude-sonnet-4-20250514"
+    
+    llm_provider: Literal["gemini", "mock"] = "gemini"
+    model_name: str = "gemini-3.5-flash-lite"
     embedding_provider: str = "local"
     embedding_model: str = "all-MiniLM-L6-v2"
 
